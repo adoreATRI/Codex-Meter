@@ -1,6 +1,6 @@
 # Codex Meter
 
-在自己的电脑上查看 Codex 用量，给自己设定每周上限，快用完时收到桌面提醒。支持 Linux 桌面和 Windows x64，无需部署服务器。
+查看 Codex 周额度和本机 Token 用量，设置个人上限和桌面提醒。支持 Linux 和 Windows x64。
 
 ## 下载与启动
 
@@ -11,7 +11,7 @@
 | Linux | [Linux.tar.gz](https://github.com/adoreATRI/Codex-Meter/releases/download/v2.0.0/Codex-Meter-2.0.0-Linux.tar.gz) | 解压，在能看到 **`Start.sh`** 的目录打开终端，运行 `bash Start.sh`。注意大写 **S**。 |
 | Windows 10 / 11 x64 | [Windows-x64.zip](https://github.com/adoreATRI/Codex-Meter/releases/download/v2.0.0/Codex-Meter-2.0.0-Windows-x64.zip) | 右键选择“全部提取”，进入解压后的文件夹，双击 **`Codex-Meter.cmd`**。已包含 Python。 |
 
-Linux 需要 Python 3.10+ 和标准库 `sqlite3`。桌面通知需要 `notify-send`，Debian / Ubuntu 缺少时可运行 `sudo apt install libnotify-bin`。也可以在下载目录直接执行以下命令。
+Linux 需要 Python 3.10+ 和标准库 `sqlite3`。桌面通知需要 `notify-send`，Debian / Ubuntu 缺少时可运行 `sudo apt install libnotify-bin`。在下载目录解压并启动。
 
 ```bash
 tar -xzf Codex-Meter-2.0.0-Linux.tar.gz
@@ -37,7 +37,7 @@ bash Start.sh
 | 账号周额度 | 账号所有设备合计。优先通过已登录的 Codex CLI 查询，每 5 分钟更新一次。没有 CLI 时尝试读取本机日志里的额度快照。 |
 | 本机 Token | 每约 30 秒检查当前用户的兼容日志，按北京时间周一 00:00 开始统计自然周预算。 |
 
-**个人占比仅供参考。** 多台设备同时使用、模型变化或缺失日志都会影响估算，不能据此精确分账。三个指标不能相加。
+**个人占比仅供参考。** 多设备同时使用、模型变化或日志缺失都会影响估算。
 
 ## 常见问题
 

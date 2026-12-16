@@ -41,8 +41,7 @@
         font-size: 13px;
       }
       small,
-      .muted,
-      footer {
+      .muted {
         font-size: 12px;
         color: var(--muted);
       }
@@ -393,9 +392,6 @@
         border-radius: 10px;
         margin-bottom: 16px;
       }
-      footer {
-        padding-bottom: 28px;
-      }
       dialog {
         border: 1px solid var(--line);
         border-radius: 18px;
@@ -597,7 +593,7 @@
         grid-template-columns: auto 1fr;
         gap: 28px;
         align-items: center;
-        margin: 13px 0;
+        margin: 13px 0 0;
       }
       .face b {
         font:
@@ -625,21 +621,6 @@
       .face .row {
         font-size: 13px;
       }
-      .personal details {
-        font-size: 12px;
-        color: var(--muted);
-      }
-      .personal summary {
-        cursor: pointer;
-        line-height: 1.9;
-      }
-      .personal details p {
-        max-width: 900px;
-        margin-top: 5px;
-      }
-      .personal a {
-        color: var(--ind);
-      }
       .pers-setting {
         padding: 12px 14px;
         background: #eef8f6;
@@ -655,9 +636,6 @@
       }
       .personal .link {
         white-space: nowrap;
-      }
-      #personalHint {
-        color: #24675f;
       }
       @media (max-width: 760px) {
         .face {
@@ -766,8 +744,8 @@
     <header>
       <div class="wrap row">
         <div class="logo flex">
-          <svg viewBox="0 0 24 24"><path d="M4 18V12M11 18V4M18 18V8" stroke-width="3.8" /></svg>Codex
-          用量<span class="tag">本地版</span>
+          <svg viewBox="0 0 24 24"><path d="M4 18V12M11 18V4M18 18V8" stroke-width="3.8" /></svg
+          >Codex 用量<span class="tag">本地版</span>
         </div>
         <div class="flex">
           <span class="status" id="status">正在读取</span><button id="manage">管理</button
@@ -783,7 +761,7 @@
       <div class="row title">
         <div>
           <h1>用量概览</h1>
-          <p class="muted" id="stamp">正在读取本地统计…</p>
+          <p class="muted" id="stamp">正在加载…</p>
         </div>
         <button id="refresh">
           <svg viewBox="0 0 24 24">
@@ -801,7 +779,7 @@
           <button class="link" id="editShare">调整个人上限</button>
         </div>
         <div class="face">
-          <div><b id="share">—</b><small>占账号整周额度</small></div>
+          <div><b id="share">—</b><small>占账号周额度</small></div>
           <div>
             <div class="row">
               <strong id="shareProgress">正在校准</strong><span id="shareLeft"></span>
@@ -812,26 +790,6 @@
             </div>
           </div>
         </div>
-        <details>
-          <summary id="basis">查看估算依据</summary>
-          <p id="personalHint"></p>
-          <p id="scopeText">
-            个人估算按官方重置周期计算。本机 Token 周预算每周一重置。两组数据有重叠，请勿相加。
-          </p>
-          <p>
-            按模型区分非缓存输入、缓存输入与输出，借用<a
-              href="https://learn.chatgpt.com/docs/pricing#token-rates"
-              target="_blank"
-              rel="noreferrer"
-              >标准速度的相对权重</a
-            >。用本机连续使用时，账号每增加 1
-            个百分点对应的加权用量中位数换算。跳过不完整的区间和中途空闲超过 20 分钟的区间。至少需 3
-            个有效样本。
-          </p>
-          <p>
-            多人同时使用可能高估个人占比，速度模式变化、缺失记录与官方取整也会造成误差。仅供个人提醒，不适合结算。
-          </p>
-        </details>
       </section>
       <div class="grid top">
         <section class="card">
@@ -861,7 +819,7 @@
               <div class="time" id="reset">—</div>
             </div>
           </div>
-          <div class="foot" id="shared">覆盖该账号所有设备的 Codex 用量</div>
+          <div class="foot" id="shared">含所有设备用量</div>
         </section>
         <section class="card">
           <div class="row">
@@ -875,7 +833,8 @@
           <div class="foot">
             <div class="track" hidden id="budgetbar"><i id="progress"></i></div>
             <div class="row">
-              <span id="budget">未设本机周预算</span><button class="link" id="edit">设置预算</button>
+              <span id="budget">未设本机周预算</span
+              ><button class="link" id="edit">设置预算</button>
             </div>
           </div>
         </section>
@@ -921,10 +880,6 @@
         </div>
         <button class="link" id="test">测试通知</button>
       </section>
-      <footer>
-        统计数据仅保存在本机。有可用的 Codex CLI 时，每 5
-        分钟查询一次账号额度。本机按北京时间统计。个人占比使用本机用量日志进行估算，不能作为官方分账依据。
-      </footer>
     </main>
     <dialog id="tools">
       <div class="row">
@@ -936,13 +891,14 @@
       <div class="row pair">本机统计<span id="collector"></span></div>
       <div class="row pair">桌面通知<span id="notifyState"></span></div>
       <div class="row pair" id="startupPair">
-        <label class="flex"><input type="checkbox" id="startup" />登录系统后自动启动</label
+        <label class="flex"><input type="checkbox" id="startup" />登录时自动启动</label
         ><span id="startupState"></span>
       </div>
       <p id="explain" class="muted"></p>
       <div id="toolmsg" role="status"></div>
       <div class="row actions">
-        <button class="stop" id="stop">退出后台</button><button class="primary" id="done">完成</button>
+        <button class="stop" id="stop">退出后台</button
+        ><button class="primary" id="done">完成</button>
       </div>
     </dialog>
     <dialog id="modal">
@@ -952,17 +908,14 @@
           <button type="button" id="close" class="link" aria-label="关闭">关闭</button>
         </div>
         <label class="flex"><input type="checkbox" id="enabled" /> 启用桌面通知</label>
-        <p class="muted">
-          个人估算、账号额度和 Token 预算分别按各自上限触发。达到 100%
-          时再提醒一次，每个周期每档最多一次。
-        </p>
+        <p class="muted">各项分别提醒，每周期每档一次，达到上限时再提醒。</p>
         <div class="row">
           <label>首次提醒（%）<input id="warn" type="number" min="1" max="98" required /></label
           ><label>再次提醒（%）<input id="high" type="number" min="2" max="99" required /></label>
         </div>
         <div class="pers-setting">
           <label
-            >个人上限（占账号整周额度的 %）<input
+            >个人上限（账号周额度的百分比）<input
               id="shareLimit"
               type="number"
               min="0"
@@ -981,9 +934,7 @@
             step="1"
             required
         /></label>
-        <p class="muted">
-          填 0 关闭 Token 预算提醒。本机预算每周一北京时间 00:00 重新计算，提醒不会暂停 Codex。
-        </p>
+        <p class="muted">北京时间周一 00:00 重置。填 0 关闭预算提醒。</p>
         <h3>最近提醒</h3>
         <div id="history" class="muted"></div>
         <div id="error" class="bad" role="alert"></div>
@@ -1068,7 +1019,7 @@
             vals.filter(Number.isFinite).length +
             " 天有记录",
         );
-        txt("modelrange", "近 " + n + " 天 · 本机");
+        txt("modelrange", "近 " + n + " 天");
         $("models").replaceChildren();
         if (!tot) txt("models", "暂无本机记录");
         [...models.entries()]
@@ -1101,10 +1052,10 @@
         txt(
           "shareProgress",
           !lim
-            ? "个人上限已关闭"
+            ? "未设个人上限"
             : !ready
               ? "校准中 · 上限 " + lim + "%"
-              : "已用个人上限的 " + pct.toFixed(1) + "%",
+              : "个人上限已用 " + pct.toFixed(1) + "%",
         );
         txt(
           "shareLeft",
@@ -1112,7 +1063,7 @@
             ? "个人上限 " +
                 lim +
                 "% · " +
-                (pct >= 100 ? "已达上限" : "还可用约 " + (lim - e.used).toFixed(1) + " 个百分点")
+                (pct >= 100 ? "已达上限" : "约剩 " + (lim - e.used).toFixed(1) + " 个百分点")
             : "",
         );
         $("shareBar").hidden = !ready || !lim;
@@ -1120,57 +1071,24 @@
         $("shareFill").style.background = pct >= d.prefs.warn ? pctColor(pct, d.prefs) : "#0f9989";
         $("mark1").style.left = d.prefs.warn + "%";
         $("mark2").style.left = d.prefs.high + "%";
-        const label = e && e.source === "prior" ? "沿用上期校准" : "本期校准";
-        txt(
-          "basis",
-          !e
-            ? "等待官方周窗口和本机采样"
-            : (stale ? "数据待更新 · " : "") +
-                fmt(e.tokens) +
-                " Token · " +
-                label +
-                " " +
-                e.count +
-                " 个区间 · " +
-                (ready ? "多人共用可能偏高" : "等待更多有效样本") +
-                (ready && d.week && e.used > d.week.used
-                  ? " · 估算高于账号读数，可能受取整或并发影响"
-                  : "") +
-                " · 查看依据",
-        );
-        txt(
-          "personalHint",
-          e
-            ? "本机记录 " +
-                stamp(e.first) +
-                " 至 " +
-                stamp(e.last) +
-                "，下次重置 " +
-                stamp(e.reset) +
-                "。" +
-                (e.unknown ? "其中 " + fmt(e.unknown) + " Token 缺少模型权重，已排除。" : "") +
-                (e.errors ? "部分文件暂不可用。" : "") +
-                (ready
-                  ? "本期加权用量 " + e.weight.toFixed(1) + "，每个百分点约 " + e.rate.toFixed(1) + "。"
-                  : "") +
-                (stale ? "当前暂停个人提醒。" : "")
-            : "",
-        );
-        return ready && !stale && lim && pct >= d.prefs.warn
-          ? " 个人估算已用上限的 " + pct.toFixed(1) + "%。"
-          : "";
+        if (!ready) return "";
+        if (stale)
+          return lim && d.prefs.enabled ? " 个人提醒已暂停，等待数据更新。" : " 个人数据待更新。";
+        let message = d.week && e.used > d.week.used ? " 个人估算高于账号读数。" : "";
+        if (lim && pct >= d.prefs.warn) message += " 个人上限已用 " + pct.toFixed(1) + "%。";
+        return message;
       }
       function example() {
         const p = +$("shareLimit").value;
         txt(
           "ruleExample",
           p
-            ? "个人估算达到整周额度的 " +
+            ? "占账号周额度 " +
                 [+$("warn").value, +$("high").value, 100]
                   .map((x) => +((p * x) / 100).toFixed(3) + "%")
                   .join("、") +
-                " 时提醒。跟随官方重置，填 0 关闭个人提醒。"
-            : "已关闭个人提醒，输入大于 0 的比例开启。",
+                " 时提醒。填 0 关闭个人提醒。"
+            : "个人提醒已关闭。",
         );
       }
       function desktopState(d) {
@@ -1181,7 +1099,7 @@
         txt(
           "cli",
           d.logSource
-            ? "最近的本机额度记录"
+            ? "本机快照"
             : !v.cli
               ? "未找到 Codex CLI"
               : d.busy
@@ -1189,28 +1107,18 @@
                 : d.offline
                   ? "请检查登录和网络"
                   : !d.week
-                    ? "未返回周窗口"
+                    ? "暂无周额度"
                     : "已连接",
         );
-        txt("collector", v.scan ? "读取中" : v.portable ? "本机用量日志" : "原有本机采集器");
-        txt(
-          "notifyState",
-          !d.prefs.enabled ? "已关闭" : v.notify ? "已启用，可发送测试" : "缺少 notify-send",
-        );
-        txt(
-          "scopeText",
-          v.portable
-            ? "个人估算按官方重置周期计算。本机 Token 周预算每周一重置。两组数据有重叠，请勿相加。"
-            : "个人估算包含本机日志中的历史用量。下方采集器从启用后开始统计，周一重新计算。两组数据有重叠，请勿相加。",
-        );
-        const tip = d.logSource
-          ? "周额度来自最近一次 Codex 本机记录。完成新对话后会更新，超过 15 分钟未更新将暂停额度提醒。"
-          : !v.cli
-            ? "未找到 Codex CLI。可先完成一次 Codex 对话，若日志含周额度，将自动显示快照。"
+        txt("collector", v.scan ? "读取中" : v.portable ? "本机用量日志" : "本机采集器");
+        txt("notifyState", !d.prefs.enabled ? "已关闭" : v.notify ? "已启用" : "缺少 notify-send");
+        const tip =
+          !v.cli && !d.logSource
+            ? "未找到 Codex CLI。完成一次对话后可尝试从日志读取额度。"
             : !d.rows.length && v.portable
               ? v.scan
                 ? "正在整理本机记录…"
-                : "暂未找到本机用量记录。请在这个系统用户下完成一次 Codex 对话，并等待约 30 秒。"
+                : "暂无本机记录。完成一次 Codex 对话后请等待约 30 秒。"
               : "";
         txt("tip", tip);
         $("tip").hidden = !tip;
@@ -1221,8 +1129,8 @@
         txt(
           "explain",
           v.portable
-            ? "关闭网页后仍在后台运行。启用自动启动后，请将解压目录保留在原位置。移动或删除前请先取消自动启动，再退出后台。"
-            : "当前电脑由 Linux 用户服务自动启动。关闭网页后仍会继续统计和提醒。",
+            ? "关闭网页后仍会运行。移动或删除前，请关闭自启动并退出后台。"
+            : "由 Linux 用户服务管理，关闭网页后仍会运行。",
         );
       }
       let changing = false,
@@ -1250,13 +1158,13 @@
         }
       };
       $("stop").onclick = async () => {
-        if (!confirm("退出后将暂停统计和桌面提醒。再次运行启动文件即可恢复。确定退出？")) return;
+        if (!confirm("退出后将暂停统计和提醒。确定退出？")) return;
         try {
           await post("/stop");
           stopped = true;
           $("tools").close();
           document.querySelector("main").innerHTML =
-            '<section class="card" style="margin-top:36px"><h2>已退出后台</h2><p>历史数据和设置已保留。再次运行启动文件即可恢复。</p></section>';
+            '<section class="card" style="margin-top:36px"><h2>已退出后台</h2><p>数据和设置已保留。重新启动即可恢复。</p></section>';
           document.querySelector("header .wrap > .flex:last-child").hidden = true;
         } catch {
           txt("toolmsg", "无法退出，请刷新后再试。");
@@ -1268,11 +1176,17 @@
         const c = d.prefs,
           w = d.week,
           old = d.offline || Date.now() / 1000 - d.synced > 900;
-        txt("status", d.busy ? "查询中" : !d.synced || old ? "额度待更新" : w ? "监控中" : "本机采集中");
+        txt(
+          "status",
+          d.busy ? "查询中" : !d.synced || old ? "额度待更新" : w ? "监控中" : "本机采集中",
+        );
         $("status").classList.toggle("bad", !d.busy && (!w || old));
         txt(
           "stamp",
-          (d.logSource ? "额度快照 " : "账号更新 ") + stamp(d.synced) + "　·　本机采集 " + stamp(d.last),
+          (d.logSource ? "额度快照 " : "账号更新 ") +
+            stamp(d.synced) +
+            "　·　本机采集 " +
+            stamp(d.last),
         );
         $("refresh").disabled = d.busy;
         txt("source", d.logSource ? "日志快照" : old && d.synced ? "上次读数" : "Codex 官方");
@@ -1284,13 +1198,13 @@
         $("arc").style.strokeLinecap = w && w.used ? "round" : "butt";
         let msg =
           d.logSource && old
-            ? "本机额度快照已过期。"
+            ? "额度快照已过期，请完成一次 Codex 对话。"
             : old && d.synced
-              ? "账号数据暂未更新，显示上次读数。请检查 Codex 登录和网络。"
+              ? "账号数据待更新，请检查 Codex 登录和网络。"
               : !w && !d.busy && d.desktop?.cli
-                ? "暂时没有可用的官方周额度，仍在统计本机 Token。"
+                ? "暂无账号周额度。"
                 : "";
-        if (!old && w && w.used >= c.warn) msg = "账号周额度已用 " + w.used + "%，请留意剩余额度。";
+        if (!old && w && w.used >= c.warn) msg = "账号周额度已用 " + w.used + "%。";
         const rows = d.rows.filter((x) => x.date >= d.monday),
           total = sum(rows),
           cached = sum(rows, "cached_input"),
@@ -1299,7 +1213,10 @@
             ["缓存输入", cached],
             ["输出", sum(rows, "output")],
           ];
-        txt("period", d.monday.slice(5).replace("-", "/") + " — " + d.today.slice(5).replace("-", "/"));
+        txt(
+          "period",
+          d.monday.slice(5).replace("-", "/") + " — " + d.today.slice(5).replace("-", "/"),
+        );
         txt("total", rows.length ? fmt(total) : "—");
         txt(
           "today",
@@ -1320,7 +1237,9 @@
           )
           .join("");
         $("stack").innerHTML = stats
-          .map(([k, v], i) => (v ? '<i style="flex:' + v + ";background:" + colors[i] + '"></i>' : ""))
+          .map(([k, v], i) =>
+            v ? '<i style="flex:' + v + ";background:" + colors[i] + '"></i>' : "",
+          )
           .join("");
         $("budgetbar").hidden = !c.budget;
         const p = c.budget ? (total / c.budget) * 100 : 0;
@@ -1328,9 +1247,9 @@
         $("progress").style.background = pctColor(p, c);
         txt(
           "budget",
-          c.budget ? "周预算 " + fmt(c.budget) + " · 已用 " + p.toFixed(1) + "%" : "尚未设置本机周预算",
+          c.budget ? "周预算 " + fmt(c.budget) + " · 已用 " + p.toFixed(1) + "%" : "未设本机周预算",
         );
-        if (p >= c.warn) msg += " 本机已用周预算的 " + p.toFixed(1) + "%。";
+        if (p >= c.warn) msg += " 本机周预算已用 " + p.toFixed(1) + "%。";
         msg += drawShare(d, old);
         $("banner").hidden = !msg;
         txt("banner", msg);
@@ -1359,7 +1278,7 @@
           render(await r.json());
         } catch {
           txt("status", "连接中断");
-          txt("banner", "本地服务连接中断，请检查后台服务。");
+          txt("banner", "连接中断，请检查后台服务。");
           $("banner").hidden = false;
         }
       }
@@ -1414,7 +1333,7 @@
           budget: +$("limit").value,
           personal: +$("shareLimit").value,
         };
-        if (prefs.warn >= prefs.high) return txt("error", "再次提醒比例需要高于首次提醒比例。");
+        if (prefs.warn >= prefs.high) return txt("error", "再次提醒比例须高于首次。");
         try {
           await post("/prefs", prefs);
           $("modal").close();
@@ -1427,7 +1346,7 @@
       $("test").onclick = async () => {
         try {
           await post("/test");
-          notice("测试通知已提交到系统");
+          notice("已提交测试通知");
         } catch (e) {
           notice(e.message);
         }

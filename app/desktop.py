@@ -5,7 +5,7 @@ from pathlib import Path
 
 WIN = os.name == "nt"
 ROOT = Path(__file__).resolve().parent
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 URL = "http://127.0.0.1:18765/"
 FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
