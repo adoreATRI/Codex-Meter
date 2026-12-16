@@ -1,0 +1,1450 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Codex · 本地用量</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #17243b;
+        background: #f5f7fa;
+        font:
+          14px/1.55 Inter,
+          "Noto Sans CJK SC",
+          "Microsoft YaHei",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+        --ind: #4d59d6;
+        --teal: #098679;
+        --muted: #64738a;
+        --line: #e2e7ef;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 26px;
+        letter-spacing: -0.8px;
+      }
+      h2 {
+        font-size: 16px;
+        letter-spacing: 0.1px;
+      }
+      h3 {
+        font-size: 13px;
+      }
+      small,
+      .muted,
+      footer {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+        background: white;
+        border: 1px solid #dae0ea;
+        border-radius: 9px;
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      button:hover,
+      select:hover {
+        background: #f0f3ff;
+        border-color: #a7b1ed;
+      }
+      button:disabled {
+        opacity: 0.55;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #96a5ff;
+      }
+      svg {
+        width: 17px;
+        height: 17px;
+        vertical-align: -3px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      button svg {
+        margin-right: 6px;
+      }
+      .primary {
+        color: white;
+        background: var(--ind);
+        border-color: var(--ind);
+      }
+      .primary:hover {
+        background: #3842b0;
+      }
+      .row,
+      header,
+      .flex {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .flex {
+        justify-content: flex-start;
+        gap: 9px;
+      }
+      .wrap {
+        width: min(1100px, 92%);
+        margin: auto;
+      }
+      header {
+        height: 68px;
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .logo {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+      .logo svg {
+        width: 32px;
+        height: 32px;
+        color: white;
+        background: #202e48;
+        border-radius: 10px;
+        padding: 6px;
+      }
+      .tag {
+        font-size: 12px;
+        background: #edf0ff;
+        color: var(--ind);
+        padding: 4px 9px;
+        border-radius: 7px;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      .status {
+        color: var(--teal);
+        font-size: 13px;
+      }
+      .status:before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 9px;
+        background: currentColor;
+        margin-right: 7px;
+      }
+      .title {
+        margin: 29px 0 19px;
+      }
+      .title p {
+        margin-top: 5px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1.22fr;
+        gap: 18px;
+      }
+      .lower {
+        grid-template-columns: 1.45fr 1fr;
+        margin-top: 18px;
+      }
+      .card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        padding: 22px 24px;
+        min-width: 0;
+        box-shadow: 0 2px 3px #20305203;
+      }
+      .dial {
+        width: 150px;
+        height: 150px;
+        flex-shrink: 0;
+        position: relative;
+        display: grid;
+        place-items: center;
+        text-align: center;
+      }
+      .dial svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+        stroke-width: 10;
+      }
+      .dial b {
+        font-size: 32px;
+        line-height: 1.3;
+        letter-spacing: -1px;
+        display: block;
+      }
+      .week {
+        margin: 21px 0;
+        gap: clamp(16px, 2.5vw, 40px);
+        justify-content: center;
+      }
+      .week strong {
+        display: block;
+        font-size: 25px;
+        margin: 2px 0 10px;
+      }
+      .week .time {
+        font-weight: 600;
+        margin-top: 3px;
+      }
+      .foot {
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+        margin-top: auto;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .top .card {
+        display: flex;
+        flex-direction: column;
+      }
+      .big {
+        font-size: 34px;
+        font-weight: 700;
+        line-height: 1.35;
+        letter-spacing: -1px;
+        margin: 19px 0 0;
+      }
+      .unit {
+        font-size: 14px;
+        color: var(--muted);
+        letter-spacing: 0;
+        font-weight: 400;
+      }
+      .stack {
+        display: flex;
+        height: 12px;
+        border-radius: 5px;
+        overflow: hidden;
+        background: #ecf0f5;
+        margin: 22px 0 14px;
+        gap: 1px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .stats b {
+        display: block;
+        font-size: 16px;
+        margin-top: 3px;
+      }
+      .dot {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 3px;
+        margin-right: 6px;
+      }
+      .link {
+        padding: 0;
+        border: none;
+        color: var(--ind);
+        background: transparent;
+      }
+      .chart {
+        position: relative;
+        margin: 22px 0 2px;
+        display: flex;
+        align-items: stretch;
+        height: 166px;
+        gap: 5px;
+      }
+      .axis {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        font-size: 11px;
+        color: #79869a;
+        min-width: 38px;
+        text-align: right;
+        margin: -8px 0 15px;
+      }
+      .plot {
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        position: relative;
+        align-items: end;
+        height: 142px;
+        background: repeating-linear-gradient(
+          to bottom,
+          #e7ebf2 0px,
+          #e7ebf2 1px,
+          transparent 1px,
+          transparent 35.5px
+        );
+        border-bottom: 1px solid #e7ebf2;
+      }
+      .bar {
+        display: flex;
+        flex: 1;
+        justify-content: center;
+        align-items: end;
+        height: 100%;
+        position: relative;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        padding: 0;
+        min-width: 0;
+      }
+      .bar:hover {
+        background: #eff2fb;
+      }
+      .bar i {
+        border-radius: 4px 4px 0 0;
+        width: 62%;
+        max-width: 36px;
+        background: #8993ed;
+      }
+      .bar:last-child i {
+        background: var(--ind);
+      }
+      .bar span {
+        position: absolute;
+        top: calc(100% + 6px);
+        font-size: 11px;
+        color: #687892;
+        white-space: nowrap;
+      }
+      .bar:after {
+        content: attr(data-info);
+        display: none;
+        position: absolute;
+        bottom: 65%;
+        font-size: 12px;
+        background: #22304c;
+        color: white;
+        border-radius: 6px;
+        padding: 5px 9px;
+        white-space: nowrap;
+        z-index: 2;
+      }
+      .bar:hover:after,
+      .bar:focus:after {
+        display: block;
+      }
+      .bar:nth-child(-n + 3):after {
+        left: 0;
+      }
+      .bar:nth-last-child(-n + 3):after {
+        right: 0;
+      }
+      .model {
+        margin-top: 21px;
+      }
+      .model .row {
+        font-size: 13px;
+      }
+      .track {
+        height: 7px;
+        background: #eef1f7;
+        border-radius: 5px;
+        margin-top: 8px;
+        overflow: hidden;
+      }
+      .track i {
+        display: block;
+        height: 100%;
+        border-radius: 5px;
+      }
+      .bottom {
+        margin: 18px 0 16px;
+        padding: 16px 22px;
+      }
+      .bottom svg {
+        width: 21px;
+        height: 21px;
+        color: var(--ind);
+        margin-right: 6px;
+      }
+      #banner {
+        padding: 11px 15px;
+        background: #fff3de;
+        color: #854b0a;
+        border-radius: 10px;
+        margin-bottom: 16px;
+      }
+      footer {
+        padding-bottom: 28px;
+      }
+      dialog {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px;
+        width: min(440px, 92vw);
+        color: inherit;
+        box-shadow: 0 24px 80px #17243b24;
+      }
+      dialog::backdrop {
+        background: #17243b55;
+      }
+      dialog .row {
+        margin-bottom: 17px;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      input[type="number"] {
+        padding: 9px;
+        border: 1px solid #ccd4df;
+        width: 100%;
+        border-radius: 8px;
+        margin: 6px 0;
+      }
+      input[type="checkbox"] {
+        accent-color: var(--ind);
+        width: 17px;
+        height: 17px;
+      }
+      dialog p {
+        margin: 7px 0 16px;
+      }
+      dialog .row:last-child {
+        margin: 16px 0 0;
+      }
+      #history {
+        max-height: 90px;
+        overflow: auto;
+        margin-top: 8px;
+      }
+      .bad {
+        color: #af580e;
+      }
+      #toast {
+        position: fixed;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #17243b;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 9px;
+        z-index: 5;
+      }
+      select {
+        padding: 5px 9px;
+      }
+      #budgetbar {
+        margin-bottom: 10px;
+      }
+      .period {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .lower .card {
+        min-height: 265px;
+      }
+      .num {
+        font-family: Arial, sans-serif;
+      }
+      .dim {
+        font-weight: 400;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+        .card {
+          padding: 18px;
+        }
+        .dial {
+          width: 126px;
+          height: 126px;
+        }
+        .stats b {
+          font-size: 14px;
+        }
+        .week {
+          gap: 14px;
+        }
+        .week .time {
+          font-size: 12px;
+        }
+        .logo {
+          font-size: 16px;
+        }
+      }
+      @media (max-width: 760px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .title {
+          margin: 20px 0 14px;
+        }
+        .title .row {
+          flex-wrap: wrap;
+        }
+        .title h1 {
+          font-size: 22px;
+        }
+        .logo .tag,
+        .desktop {
+          display: none;
+        }
+        .lower,
+        .bottom {
+          margin-top: 12px;
+        }
+        .title {
+          align-items: flex-start;
+        }
+        .title .muted {
+          max-width: 60vw;
+        }
+        header {
+          height: 59px;
+        }
+        .bottom {
+          align-items: flex-start;
+        }
+        .bottom .link {
+          min-width: 40px;
+        }
+        .week {
+          gap: 26px;
+        }
+        .stats b {
+          font-size: 15px;
+        }
+        .big {
+          font-size: 30px;
+        }
+        .card {
+          padding: 18px;
+        }
+        header button {
+          padding: 8px 10px;
+        }
+        .model {
+          margin-top: 17px;
+        }
+        .lower .card:last-child {
+          min-height: 0;
+        }
+        #refresh {
+          white-space: nowrap;
+        }
+        .status {
+          font-size: 12px;
+        }
+        .row {
+          gap: 7px;
+        }
+        .period {
+          font-size: 11px;
+        }
+        .bar span {
+          font-size: 10px;
+        }
+        .axis {
+          min-width: 32px;
+        }
+      }
+      .personal {
+        margin-bottom: 18px;
+        border-color: #d9e1ed;
+        background: linear-gradient(105deg, #fff 40%, #f1f8f7);
+        padding: 19px 24px;
+      }
+      .personal .tag {
+        color: #087769;
+        background: #ddf5ee;
+      }
+      .personal h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .face {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 28px;
+        align-items: center;
+        margin: 13px 0;
+      }
+      .face b {
+        font:
+          700 33px/1.2 Arial,
+          sans-serif;
+        letter-spacing: -1px;
+        color: #0b776e;
+      }
+      .face small {
+        display: block;
+      }
+      .face .track {
+        height: 11px;
+        border-radius: 6px;
+        background: #deeae9;
+        position: relative;
+      }
+      .tick {
+        height: 100%;
+        width: 2px;
+        background: white;
+        position: absolute;
+        top: 0;
+      }
+      .face .row {
+        font-size: 13px;
+      }
+      .personal details {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .personal summary {
+        cursor: pointer;
+        line-height: 1.9;
+      }
+      .personal details p {
+        max-width: 900px;
+        margin-top: 5px;
+      }
+      .personal a {
+        color: var(--ind);
+      }
+      .pers-setting {
+        padding: 12px 14px;
+        background: #eef8f6;
+        border-radius: 10px;
+        margin-bottom: 15px;
+      }
+      .pers-setting p {
+        margin: 0;
+      }
+      dialog {
+        max-height: 90vh;
+        overflow: auto;
+      }
+      .personal .link {
+        white-space: nowrap;
+      }
+      #personalHint {
+        color: #24675f;
+      }
+      @media (max-width: 760px) {
+        .face {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .face .row {
+          font-size: 12px;
+          flex-wrap: wrap;
+        }
+        .face small {
+          display: inline;
+          margin-left: 10px;
+        }
+        .personal {
+          padding: 17px;
+          margin-bottom: 12px;
+        }
+        .personal h2 {
+          font-size: 15px;
+        }
+        .personal .tag {
+          font-size: 11px;
+        }
+        .face b {
+          font-size: 29px;
+        }
+        .personal .link {
+          font-size: 12px;
+        }
+      }
+      #tools .pair {
+        border-bottom: 1px solid var(--line);
+        padding: 12px 0;
+        margin: 0;
+        align-items: center;
+      }
+      #tools .pair span {
+        color: var(--muted);
+        text-align: right;
+      }
+      #tools p {
+        margin: 14px 0;
+        line-height: 1.7;
+      }
+      #tools .stop {
+        color: #b74833;
+      }
+      #tools button:disabled {
+        cursor: wait;
+      }
+      .startinfo {
+        background: #f1f5fd;
+        color: #364665;
+        font-size: 13px;
+        padding: 12px 16px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+      }
+      #manage {
+        padding-inline: 12px;
+      }
+      #toolmsg {
+        font-size: 13px;
+        color: var(--teal);
+      }
+      #tools .actions {
+        margin-top: 19px;
+        margin-bottom: 0;
+      }
+      #tools label {
+        cursor: pointer;
+      }
+      @media (max-width: 540px) {
+        header #status {
+          display: none;
+        }
+        .logo {
+          font-size: 15px;
+        }
+        header .flex {
+          gap: 6px;
+        }
+        #manage {
+          padding-inline: 8px;
+        }
+        #settings svg {
+          display: none;
+        }
+        #settings {
+          padding-inline: 9px;
+        }
+        .card .row {
+          flex-wrap: wrap;
+        }
+        .stats b {
+          font-size: 13px;
+        }
+        .stats small {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <div class="logo flex">
+          <svg viewBox="0 0 24 24"><path d="M4 18V12M11 18V4M18 18V8" stroke-width="3.8" /></svg>Codex
+          用量<span class="tag">本地版</span>
+        </div>
+        <div class="flex">
+          <span class="status" id="status">正在读取</span><button id="manage">管理</button
+          ><button class="primary" id="settings">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg
+            >提醒设置
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="row title">
+        <div>
+          <h1>用量概览</h1>
+          <p class="muted" id="stamp">正在读取本地统计…</p>
+        </div>
+        <button id="refresh">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M21 4v6h-6M3 20v-6h6M4 9a8.5 8.5 0 0 1 15-3l2 4M20 15a8.5 8.5 0 0 1-15 3l-2-4"
+            /></svg
+          >刷新额度
+        </button>
+      </div>
+      <div class="startinfo" id="tip" hidden></div>
+      <div id="banner" role="status" hidden></div>
+      <section class="card personal">
+        <div class="row">
+          <h2>个人周额度<span class="tag">本机估算</span></h2>
+          <button class="link" id="editShare">调整个人上限</button>
+        </div>
+        <div class="face">
+          <div><b id="share">—</b><small>占账号整周额度</small></div>
+          <div>
+            <div class="row">
+              <strong id="shareProgress">正在校准</strong><span id="shareLeft"></span>
+            </div>
+            <div id="shareBar" class="track">
+              <i id="shareFill"></i><span class="tick" id="mark1"></span
+              ><span class="tick" id="mark2"></span>
+            </div>
+          </div>
+        </div>
+        <details>
+          <summary id="basis">查看估算依据</summary>
+          <p id="personalHint"></p>
+          <p id="scopeText">
+            个人估算按官方重置周期计算。本机 Token 周预算每周一重置。两组数据有重叠，请勿相加。
+          </p>
+          <p>
+            按模型区分非缓存输入、缓存输入与输出，借用<a
+              href="https://learn.chatgpt.com/docs/pricing#token-rates"
+              target="_blank"
+              rel="noreferrer"
+              >标准速度的相对权重</a
+            >。用本机连续使用时，账号每增加 1
+            个百分点对应的加权用量中位数换算。跳过不完整的区间和中途空闲超过 20 分钟的区间。至少需 3
+            个有效样本。
+          </p>
+          <p>
+            多人同时使用可能高估个人占比，速度模式变化、缺失记录与官方取整也会造成误差。仅供个人提醒，不适合结算。
+          </p>
+        </details>
+      </section>
+      <div class="grid top">
+        <section class="card">
+          <div class="row">
+            <h2>账号周额度</h2>
+            <span class="tag" id="source">Codex 官方</span>
+          </div>
+          <div class="flex week">
+            <div class="dial">
+              <svg viewBox="0 0 140 140">
+                <circle cx="70" cy="70" r="61" stroke="#e9edf5" />
+                <circle
+                  id="arc"
+                  cx="70"
+                  cy="70"
+                  r="61"
+                  pathLength="100"
+                  stroke="#4d59d6"
+                  stroke-dasharray="0 100"
+                />
+              </svg>
+              <div><b id="pct" class="num">—</b><small>已使用</small></div>
+            </div>
+            <div>
+              <small>剩余额度</small><strong class="num" id="left">—</strong
+              ><small>下次重置 · 北京时间</small>
+              <div class="time" id="reset">—</div>
+            </div>
+          </div>
+          <div class="foot" id="shared">覆盖该账号所有设备的 Codex 用量</div>
+        </section>
+        <section class="card">
+          <div class="row">
+            <h2>本机本周 Token</h2>
+            <span class="period" id="period"></span>
+          </div>
+          <div class="big num"><span id="total">—</span> <span class="unit">Token</span></div>
+          <div class="muted" id="today"></div>
+          <div class="stack" id="stack"></div>
+          <div class="stats" id="stats"></div>
+          <div class="foot">
+            <div class="track" hidden id="budgetbar"><i id="progress"></i></div>
+            <div class="row">
+              <span id="budget">未设本机周预算</span><button class="link" id="edit">设置预算</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="grid lower">
+        <section class="card">
+          <div class="row">
+            <h2>每日 Token</h2>
+            <div class="flex">
+              <select id="scope" aria-label="数据来源">
+                <option value="local">本机</option>
+                <option id="remote" value="account" disabled>账号暂无明细</option></select
+              ><select aria-label="时间范围" id="range">
+                <option value="7">近 7 天</option>
+                <option value="14">近 14 天</option>
+                <option value="30">近 30 天</option>
+              </select>
+            </div>
+          </div>
+          <div class="chart">
+            <div id="axis" class="axis"></div>
+            <div id="plot" class="plot"></div>
+          </div>
+          <small id="legend"></small>
+        </section>
+        <section class="card">
+          <div class="row">
+            <h2>本机模型分布</h2>
+            <span id="modelrange" class="period"></span>
+          </div>
+          <div id="models"></div>
+        </section>
+      </div>
+      <section class="card row bottom">
+        <div class="flex">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
+          </svg>
+          <div>
+            <h3 id="alarm">桌面提醒</h3>
+            <small id="levels"></small>
+          </div>
+        </div>
+        <button class="link" id="test">测试通知</button>
+      </section>
+      <footer>
+        统计数据仅保存在本机。有可用的 Codex CLI 时，每 5
+        分钟查询一次账号额度。本机按北京时间统计。个人占比使用本机用量日志进行估算，不能作为官方分账依据。
+      </footer>
+    </main>
+    <dialog id="tools">
+      <div class="row">
+        <h2>运行管理</h2>
+        <button class="link" id="closeTools">关闭</button>
+      </div>
+      <div class="row pair"><strong id="system">Codex Meter</strong><span id="ver"></span></div>
+      <div class="row pair">账号查询<span id="cli"></span></div>
+      <div class="row pair">本机统计<span id="collector"></span></div>
+      <div class="row pair">桌面通知<span id="notifyState"></span></div>
+      <div class="row pair" id="startupPair">
+        <label class="flex"><input type="checkbox" id="startup" />登录系统后自动启动</label
+        ><span id="startupState"></span>
+      </div>
+      <p id="explain" class="muted"></p>
+      <div id="toolmsg" role="status"></div>
+      <div class="row actions">
+        <button class="stop" id="stop">退出后台</button><button class="primary" id="done">完成</button>
+      </div>
+    </dialog>
+    <dialog id="modal">
+      <form id="form">
+        <div class="row">
+          <h2>提醒设置</h2>
+          <button type="button" id="close" class="link" aria-label="关闭">关闭</button>
+        </div>
+        <label class="flex"><input type="checkbox" id="enabled" /> 启用桌面通知</label>
+        <p class="muted">
+          个人估算、账号额度和 Token 预算分别按各自上限触发。达到 100%
+          时再提醒一次，每个周期每档最多一次。
+        </p>
+        <div class="row">
+          <label>首次提醒（%）<input id="warn" type="number" min="1" max="98" required /></label
+          ><label>再次提醒（%）<input id="high" type="number" min="2" max="99" required /></label>
+        </div>
+        <div class="pers-setting">
+          <label
+            >个人上限（占账号整周额度的 %）<input
+              id="shareLimit"
+              type="number"
+              min="0"
+              max="100"
+              step="0.1"
+              required
+          /></label>
+          <p class="muted" id="ruleExample"></p>
+        </div>
+        <label
+          >本机每周预算（Token）<input
+            id="limit"
+            type="number"
+            min="0"
+            max="1000000000000"
+            step="1"
+            required
+        /></label>
+        <p class="muted">
+          填 0 关闭 Token 预算提醒。本机预算每周一北京时间 00:00 重新计算，提醒不会暂停 Codex。
+        </p>
+        <h3>最近提醒</h3>
+        <div id="history" class="muted"></div>
+        <div id="error" class="bad" role="alert"></div>
+        <div class="row">
+          <button type="button" id="cancel">取消</button
+          ><button class="primary" id="save">保存设置</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        fmt = (n) => n.toLocaleString("zh-CN"),
+        colors = ["#505dd7", "#0f9d90", "#f5a348", "#8d76ca", "#569acf"];
+      let D, timer;
+      const txt = (id, v) => ($(id).textContent = v);
+      const stamp = (ts, sec = false) =>
+        ts
+          ? new Date((ts + 28800) * 1000)
+              .toISOString()
+              .slice(5, sec ? 19 : 16)
+              .replace("T", " ")
+              .replace("-", "/")
+          : "—";
+      const pctColor = (p, c) => (p >= c.high ? "#d64b39" : p >= c.warn ? "#d98b21" : colors[0]);
+      const sum = (rows, k = "total") => rows.reduce((n, r) => n + (r[k] || 0), 0);
+      function notice(s) {
+        txt("toast", s);
+        $("toast").hidden = false;
+        clearTimeout(timer);
+        timer = setTimeout(() => ($("toast").hidden = true), 4200);
+      }
+      function draw() {
+        if (!D) return;
+        const n = Number($("range").value),
+          days = Array.from({ length: n }, (_, i) =>
+            new Date(Date.parse(D.today) + (i - n + 1) * 86400000).toISOString().slice(0, 10),
+          ),
+          account = $("scope").value == "account";
+        const rows = D.rows.filter((r) => r.date >= days[0]),
+          tot = sum(rows),
+          models = new Map();
+        for (const r of rows) models.set(r.model, (models.get(r.model) || 0) + (r.total || 0));
+        const vals = days.map((day) =>
+          account
+            ? D.officialDays[day]
+            : rows.some((r) => r.date === day && "total" in r)
+              ? sum(rows.filter((r) => r.date === day))
+              : undefined,
+        );
+        const top = Math.max(4, ...vals.filter(Number.isFinite)),
+          step = 10 ** Math.floor(Math.log10(top / 4)),
+          max = Math.ceil(top / 4 / step) * 4 * step;
+        const short = (n) =>
+          n >= 1e6 ? +(n / 1e6).toFixed(2) + "M" : n >= 1e3 ? +(n / 1e3).toFixed(1) + "K" : n;
+        $("axis").innerHTML = Array.from(
+          { length: 5 },
+          (_, i) => "<span>" + short((max * (4 - i)) / 4) + "</span>",
+        ).join("");
+        $("plot").replaceChildren();
+        vals.forEach((v, i) => {
+          let b = document.createElement("button"),
+            label = days[i].slice(5).replace("-", "/"),
+            info = label + " · " + (v === undefined ? "无记录" : fmt(v) + " Token");
+          b.className = "bar";
+          b.dataset.info = info;
+          b.setAttribute("aria-label", info);
+          b.innerHTML =
+            '<i style="height:' +
+            (v ? Math.max(1, (v / max) * 100) : 0) +
+            '%"></i><span>' +
+            ((n - 1 - i) % Math.ceil(n / 7) === 0 ? label : "") +
+            "</span>";
+          $("plot").append(b);
+        });
+        txt(
+          "legend",
+          (account ? "账号" : "本机") +
+            "合计 " +
+            fmt(vals.reduce((a, v) => a + (v || 0), 0)) +
+            " Token · " +
+            vals.filter(Number.isFinite).length +
+            " 天有记录",
+        );
+        txt("modelrange", "近 " + n + " 天 · 本机");
+        $("models").replaceChildren();
+        if (!tot) txt("models", "暂无本机记录");
+        [...models.entries()]
+          .sort((a, b) => b[1] - a[1])
+          .forEach(([name, v], i) => {
+            const el = document.createElement("div"),
+              p = (v / tot) * 100 || 0;
+            el.className = "model";
+            el.innerHTML =
+              '<div class="row"><b></b><span>' +
+              fmt(v) +
+              ' <span class="dim"> · ' +
+              p.toFixed(1) +
+              '%</span></span></div><div class="track"><i style="width:' +
+              p +
+              "%;background:" +
+              colors[i % colors.length] +
+              '"></i></div>';
+            el.querySelector("b").textContent = name;
+            $("models").append(el);
+          });
+      }
+      function drawShare(d, old) {
+        const e = d.personal,
+          lim = d.prefs.personal,
+          ready = e && e.used != null;
+        const pct = ready && lim ? (e.used / lim) * 100 : 0;
+        const stale = old || !e || Date.now() / 1000 - e.checked >= 120;
+        txt("share", ready ? "≈ " + e.used.toFixed(1) + "%" : "—");
+        txt(
+          "shareProgress",
+          !lim
+            ? "个人上限已关闭"
+            : !ready
+              ? "校准中 · 上限 " + lim + "%"
+              : "已用个人上限的 " + pct.toFixed(1) + "%",
+        );
+        txt(
+          "shareLeft",
+          lim && ready
+            ? "个人上限 " +
+                lim +
+                "% · " +
+                (pct >= 100 ? "已达上限" : "还可用约 " + (lim - e.used).toFixed(1) + " 个百分点")
+            : "",
+        );
+        $("shareBar").hidden = !ready || !lim;
+        $("shareFill").style.width = Math.min(100, pct) + "%";
+        $("shareFill").style.background = pct >= d.prefs.warn ? pctColor(pct, d.prefs) : "#0f9989";
+        $("mark1").style.left = d.prefs.warn + "%";
+        $("mark2").style.left = d.prefs.high + "%";
+        const label = e && e.source === "prior" ? "沿用上期校准" : "本期校准";
+        txt(
+          "basis",
+          !e
+            ? "等待官方周窗口和本机采样"
+            : (stale ? "数据待更新 · " : "") +
+                fmt(e.tokens) +
+                " Token · " +
+                label +
+                " " +
+                e.count +
+                " 个区间 · " +
+                (ready ? "多人共用可能偏高" : "等待更多有效样本") +
+                (ready && d.week && e.used > d.week.used
+                  ? " · 估算高于账号读数，可能受取整或并发影响"
+                  : "") +
+                " · 查看依据",
+        );
+        txt(
+          "personalHint",
+          e
+            ? "本机记录 " +
+                stamp(e.first) +
+                " 至 " +
+                stamp(e.last) +
+                "，下次重置 " +
+                stamp(e.reset) +
+                "。" +
+                (e.unknown ? "其中 " + fmt(e.unknown) + " Token 缺少模型权重，已排除。" : "") +
+                (e.errors ? "部分文件暂不可用。" : "") +
+                (ready
+                  ? "本期加权用量 " + e.weight.toFixed(1) + "，每个百分点约 " + e.rate.toFixed(1) + "。"
+                  : "") +
+                (stale ? "当前暂停个人提醒。" : "")
+            : "",
+        );
+        return ready && !stale && lim && pct >= d.prefs.warn
+          ? " 个人估算已用上限的 " + pct.toFixed(1) + "%。"
+          : "";
+      }
+      function example() {
+        const p = +$("shareLimit").value;
+        txt(
+          "ruleExample",
+          p
+            ? "个人估算达到整周额度的 " +
+                [+$("warn").value, +$("high").value, 100]
+                  .map((x) => +((p * x) / 100).toFixed(3) + "%")
+                  .join("、") +
+                " 时提醒。跟随官方重置，填 0 关闭个人提醒。"
+            : "已关闭个人提醒，输入大于 0 的比例开启。",
+        );
+      }
+      function desktopState(d) {
+        const v = d.desktop;
+        if (!v) return;
+        txt("system", "Codex Meter · " + v.system);
+        txt("ver", "v" + v.version);
+        txt(
+          "cli",
+          d.logSource
+            ? "最近的本机额度记录"
+            : !v.cli
+              ? "未找到 Codex CLI"
+              : d.busy
+                ? "查询中"
+                : d.offline
+                  ? "请检查登录和网络"
+                  : !d.week
+                    ? "未返回周窗口"
+                    : "已连接",
+        );
+        txt("collector", v.scan ? "读取中" : v.portable ? "本机用量日志" : "原有本机采集器");
+        txt(
+          "notifyState",
+          !d.prefs.enabled ? "已关闭" : v.notify ? "已启用，可发送测试" : "缺少 notify-send",
+        );
+        txt(
+          "scopeText",
+          v.portable
+            ? "个人估算按官方重置周期计算。本机 Token 周预算每周一重置。两组数据有重叠，请勿相加。"
+            : "个人估算包含本机日志中的历史用量。下方采集器从启用后开始统计，周一重新计算。两组数据有重叠，请勿相加。",
+        );
+        const tip = d.logSource
+          ? "周额度来自最近一次 Codex 本机记录。完成新对话后会更新，超过 15 分钟未更新将暂停额度提醒。"
+          : !v.cli
+            ? "未找到 Codex CLI。可先完成一次 Codex 对话，若日志含周额度，将自动显示快照。"
+            : !d.rows.length && v.portable
+              ? v.scan
+                ? "正在整理本机记录…"
+                : "暂未找到本机用量记录。请在这个系统用户下完成一次 Codex 对话，并等待约 30 秒。"
+              : "";
+        txt("tip", tip);
+        $("tip").hidden = !tip;
+        if (!changing) $("startup").checked = v.portable ? v.auto : true;
+        $("startup").disabled = !v.portable || changing;
+        txt("startupState", v.portable ? (v.auto ? "已开启" : "未开启") : "系统服务管理");
+        $("stop").hidden = !v.portable;
+        txt(
+          "explain",
+          v.portable
+            ? "关闭网页后仍在后台运行。启用自动启动后，请将解压目录保留在原位置。移动或删除前请先取消自动启动，再退出后台。"
+            : "当前电脑由 Linux 用户服务自动启动。关闭网页后仍会继续统计和提醒。",
+        );
+      }
+      let changing = false,
+        stopped = false;
+      $("manage").onclick = () => {
+        if (D) {
+          desktopState(D);
+          txt("toolmsg", "");
+          $("tools").showModal();
+        }
+      };
+      $("done").onclick = $("closeTools").onclick = () => $("tools").close();
+      $("startup").onchange = async () => {
+        const enabled = $("startup").checked;
+        changing = true;
+        $("startup").disabled = true;
+        try {
+          await post("/autostart", { enabled });
+          txt("toolmsg", enabled ? "已设置登录后自动启动。" : "已取消自动启动。");
+        } catch (e) {
+          txt("toolmsg", "无法更新启动项，请检查当前用户的目录权限。");
+        } finally {
+          changing = false;
+          await load();
+        }
+      };
+      $("stop").onclick = async () => {
+        if (!confirm("退出后将暂停统计和桌面提醒。再次运行启动文件即可恢复。确定退出？")) return;
+        try {
+          await post("/stop");
+          stopped = true;
+          $("tools").close();
+          document.querySelector("main").innerHTML =
+            '<section class="card" style="margin-top:36px"><h2>已退出后台</h2><p>历史数据和设置已保留。再次运行启动文件即可恢复。</p></section>';
+          document.querySelector("header .wrap > .flex:last-child").hidden = true;
+        } catch {
+          txt("toolmsg", "无法退出，请刷新后再试。");
+        }
+      };
+      function render(d) {
+        D = d;
+        desktopState(d);
+        const c = d.prefs,
+          w = d.week,
+          old = d.offline || Date.now() / 1000 - d.synced > 900;
+        txt("status", d.busy ? "查询中" : !d.synced || old ? "额度待更新" : w ? "监控中" : "本机采集中");
+        $("status").classList.toggle("bad", !d.busy && (!w || old));
+        txt(
+          "stamp",
+          (d.logSource ? "额度快照 " : "账号更新 ") + stamp(d.synced) + "　·　本机采集 " + stamp(d.last),
+        );
+        $("refresh").disabled = d.busy;
+        txt("source", d.logSource ? "日志快照" : old && d.synced ? "上次读数" : "Codex 官方");
+        txt("pct", w ? w.used + "%" : "—");
+        txt("left", w ? +(100 - w.used).toFixed(2) + "%" : "—");
+        txt("reset", w ? stamp(w.reset) : "暂无数据");
+        $("arc").style.strokeDasharray = (w ? w.used : 0) + " 100";
+        $("arc").style.stroke = pctColor(w ? w.used : 0, c);
+        $("arc").style.strokeLinecap = w && w.used ? "round" : "butt";
+        let msg =
+          d.logSource && old
+            ? "本机额度快照已过期。"
+            : old && d.synced
+              ? "账号数据暂未更新，显示上次读数。请检查 Codex 登录和网络。"
+              : !w && !d.busy && d.desktop?.cli
+                ? "暂时没有可用的官方周额度，仍在统计本机 Token。"
+                : "";
+        if (!old && w && w.used >= c.warn) msg = "账号周额度已用 " + w.used + "%，请留意剩余额度。";
+        const rows = d.rows.filter((x) => x.date >= d.monday),
+          total = sum(rows),
+          cached = sum(rows, "cached_input"),
+          stats = [
+            ["非缓存输入", Math.max(0, sum(rows, "input") - cached)],
+            ["缓存输入", cached],
+            ["输出", sum(rows, "output")],
+          ];
+        txt("period", d.monday.slice(5).replace("-", "/") + " — " + d.today.slice(5).replace("-", "/"));
+        txt("total", rows.length ? fmt(total) : "—");
+        txt(
+          "today",
+          rows.length
+            ? "今日 " + fmt(sum(rows.filter((x) => x.date === d.today))) + " Token"
+            : "本周暂无记录",
+        );
+        $("stats").innerHTML = stats
+          .map(
+            ([k, v], i) =>
+              '<div><small><i class="dot" style="background:' +
+              colors[i] +
+              '"></i>' +
+              k +
+              '</small><b class="num">' +
+              fmt(v) +
+              "</b></div>",
+          )
+          .join("");
+        $("stack").innerHTML = stats
+          .map(([k, v], i) => (v ? '<i style="flex:' + v + ";background:" + colors[i] + '"></i>' : ""))
+          .join("");
+        $("budgetbar").hidden = !c.budget;
+        const p = c.budget ? (total / c.budget) * 100 : 0;
+        $("progress").style.width = Math.min(100, p) + "%";
+        $("progress").style.background = pctColor(p, c);
+        txt(
+          "budget",
+          c.budget ? "周预算 " + fmt(c.budget) + " · 已用 " + p.toFixed(1) + "%" : "尚未设置本机周预算",
+        );
+        if (p >= c.warn) msg += " 本机已用周预算的 " + p.toFixed(1) + "%。";
+        msg += drawShare(d, old);
+        $("banner").hidden = !msg;
+        txt("banner", msg);
+        const have = Object.keys(d.officialDays).length > 0;
+        $("remote").disabled = !have;
+        txt("remote", have ? "账号" : "账号暂无明细");
+        if (!have) $("scope").value = "local";
+        txt("alarm", c.enabled ? "桌面提醒已开启" : "桌面提醒已关闭");
+        txt(
+          "levels",
+          (c.personal ? "个人上限、" : "") +
+            (c.budget ? "账号周额度和本机预算" : "账号周额度") +
+            " · " +
+            c.warn +
+            "% / " +
+            c.high +
+            "% / 100%",
+        );
+        draw();
+      }
+      async function load() {
+        if (stopped) return;
+        try {
+          let r = await fetch("/data");
+          if (!r.ok) throw Error();
+          render(await r.json());
+        } catch {
+          txt("status", "连接中断");
+          txt("banner", "本地服务连接中断，请检查后台服务。");
+          $("banner").hidden = false;
+        }
+      }
+      async function post(url, obj = {}) {
+        const r = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(obj),
+        });
+        if (!r.ok)
+          throw Error(
+            r.status == 429
+              ? "操作频繁，请稍后重试"
+              : r.status == 503
+                ? "系统通知不可用，请检查桌面通知权限"
+                : "请求失败，请检查设置",
+          );
+      }
+      function settings() {
+        if (!D) return;
+        let c = D.prefs;
+        $("enabled").checked = c.enabled;
+        $("warn").value = c.warn;
+        $("high").value = c.high;
+        $("limit").value = c.budget;
+        $("shareLimit").value = c.personal;
+        example();
+        txt("error", "");
+        $("history").replaceChildren();
+        if (!D.history.length) txt("history", "暂无提醒记录");
+        for (let [ts, s, ok] of D.history) {
+          let el = document.createElement("div");
+          el.textContent = stamp(ts) + " " + s + (ok ? "" : " · 通知未送达");
+          $("history").append(el);
+        }
+        $("modal").showModal();
+      }
+      $("settings").onclick = $("edit").onclick = settings;
+      $("editShare").onclick = () => {
+        settings();
+        $("shareLimit").focus();
+        $("shareLimit").select();
+      };
+      for (const name of ["warn", "high", "shareLimit"]) $(name).oninput = example;
+      $("close").onclick = $("cancel").onclick = () => $("modal").close();
+      $("form").onsubmit = async (e) => {
+        e.preventDefault();
+        let prefs = {
+          enabled: $("enabled").checked,
+          warn: +$("warn").value,
+          high: +$("high").value,
+          budget: +$("limit").value,
+          personal: +$("shareLimit").value,
+        };
+        if (prefs.warn >= prefs.high) return txt("error", "再次提醒比例需要高于首次提醒比例。");
+        try {
+          await post("/prefs", prefs);
+          $("modal").close();
+          await load();
+          notice("提醒设置已保存");
+        } catch (e) {
+          txt("error", e.message);
+        }
+      };
+      $("test").onclick = async () => {
+        try {
+          await post("/test");
+          notice("测试通知已提交到系统");
+        } catch (e) {
+          notice(e.message);
+        }
+      };
+      $("refresh").onclick = async () => {
+        try {
+          await post("/refresh");
+          notice(D?.desktop?.cli ? "正在查询官方周额度" : "正在检查本机记录");
+          setTimeout(load, 500);
+          setTimeout(load, 3200);
+        } catch (e) {
+          notice(e.message);
+        }
+      };
+      $("range").onchange = $("scope").onchange = draw;
+      load();
+      setInterval(load, 10000);
+    </script>
+  </body>
+</html>
